@@ -32,7 +32,7 @@
   <body data-view="{{ page.view | escape }}">
     <a href="#main" class="skip">Skip to content</a>
     <header>
-      <a class="mark" href="{{ '/' | relative_url }}" aria-label="{{ site.author.name | escape }} home">yp ∿</a>
+      <a class="mark" href="{{ '/' | relative_url }}" aria-label="Daydream seriously, {{ site.author.name | escape }} home">Daydream seriously,</a>
       <nav aria-label="Main">
         {% for item in site.data.horizon.navigation %}
           <a href="{{ item.url | relative_url }}"{% if item.key == section %} aria-current="{% if item.key == page.view %}page{% else %}location{% endif %}"{% endif %}>{{ item.title }}</a>
