@@ -1,37 +1,34 @@
-# Horizon interface draft
+# Horizon static interface
 
-This branch reserves a Jekyll layout and its partials. No current document selects it.
-The draft does not ship a renderer, styles or browser code. The declarations in
-[interfaces.d.ts](interfaces.d.ts) describe the browser boundary for review.
+The eight pages use one Jekyll layout and static morning artwork. The original
+portrait and social links come from site.author. The About illustrations stand
+in for personal photos. The CV section index is the only JavaScript feature.
 
-## Page contracts
+## Where to edit
 
-Use `layout: horizon` with one `view` value. The [layout](../_layouts/horizon.html)
-selects the matching partial in [the includes directory](../_includes/horizon/).
-[Navigation](../_data/horizon/navigation.yml) owns the five top-level destinations
-and their scene modes. A detail page inherits its parent's mode.
+[The layout](../_layouts/horizon.html) selects a [partial](../_includes/horizon/)
+by page.view. [Navigation](../_data/horizon/navigation.yml) defines the five
+main routes and the future scene modes. Detail pages inherit their section.
 
-| View | Destination | Input at activation |
+| View | URL | Source |
 | --- | --- | --- |
-| home | `/` | New `_pages/home.md`, title, `chinese_name: 彭瑀琦`, short Markdown intro covering university and research. Reuse `site.author` for the portrait, location and links. |
-| about | `/about/` | Move `_pages/about.md` here in the same change that creates Home. Remove the old redirect from this path and retain `/about.html`. Supply the bio, ordered `news` entries with `when` and `text`, and optional photos with `src`, `alt` and optional `caption`. |
-| research | `/publications/` | Keep `_pages/publications.html`. The [selection](../_data/horizon/selected.yml) lists exact permalinks in display order. |
-| project | Existing `/publication/TARA` and `/publication/GLAD` | Reuse `_publications/*.md`. Add a plain-text `summary`, optional `question` and optional `figure` with `src` and `alt`. Preserve author emphasis, paper and code links, venue and abstract. |
-| notes | `/notes/` | New `_pages/notes.html` lists `site.blog` by descending date. Existing external entries use `redirect_to`. Verify that Jekyll discovers the extensionless `_blog/Normalization` before launch. |
-| lesson | `/blog/:path/` | Local `_blog/*.md` entries supply title, date, summary and Markdown. No redirect. |
-| cv | `/cv/` | Keep `_pages/cv.md`, `/resume`, the PDF reference and existing sections. Normalize main section headings to level two with stable IDs. |
+| home | `/` | `_pages/home.md` and `_config.yml` |
+| about | `/about/` | `_pages/about.md` includes news, personal text and captioned photos |
+| research | `/publications/` | `_pages/publications.html` and [ordered paper permalinks](../_data/horizon/selected.yml) |
+| project | `/publication/TARA`, `/publication/GLAD` | `_publications/*.md` supplies summary, venue, links and abstract |
+| notes | `/notes/` | `_pages/notes.html` lists the blog collection, including external notes |
+| lesson | `/blog/ripples/` | `_blog/ripples.md` |
+| cv | `/cv/` | `_pages/cv.md` uses level-two headings with stable IDs |
 
-The current homepage and redirects must stay together until the route switch.
-Do not attach the old layout's sidebar or navigation to the new shell.
-The HTML prototype's hash routes would prevent direct Jekyll links to individual
-papers. Native document URLs preserve bookmarks and leave fragments free for CV sections.
+[Styles](../assets/css/horizon.css) select desktop and mobile images from
+`images/horizon/`. [The CV module](../assets/js/horizon/cv.js) builds links
+from headings. The full CV remains readable with JavaScript disabled.
 
-## Browser boundary
+## Next step after review
 
-Planned runtime paths are `assets/js/horizon/index.js` for startup,
-`assets/js/horizon/scene.js` for the scene, `assets/js/horizon/cv.js` for the
-section index and `assets/css/horizon.css` for layout and the static fallback.
-The page supplies DOM elements. No SPA router or TypeScript build is needed.
+[The interface declarations](interfaces.d.ts) reserve mountScene for a future
+canvas renderer. The current scene is a decorative div. Keep the static fallback
+and use the following lifecycle when adding the canvas.
 
 ```js
 const stop = mountScene(canvas, { mode: 'tucson' })
@@ -56,13 +53,16 @@ const removeLinks = mountCvIndex(cvBody, cvIndex)
 
 ## Review checks
 
-Run `python _horizon/check.py` from the repository root with PyYAML installed.
-This checks source contracts only. For example, the first selected URL resolves
-to TARA. Its venue is AAAI 2026 although its source date is in 2025. Use the
-stored venue directly. Do not infer the conference year from the date.
+Run from the repository root with PyYAML and the Jekyll dependencies installed.
 
-After activation, run `bundle exec jekyll build` and open the site under a
-nonempty base path. Follow Research → TARA → Research. Check the full title,
-author emphasis, venue, abstract and outbound links. Compare the same viewport
-at Tucson noon and midnight. Only Home should change. Verify the CV section
-links with JavaScript enabled and the full text with JavaScript disabled.
+```sh
+python _horizon/check.py
+bundle exec jekyll build --baseurl /preview
+python _horizon/test_site.py _site /preview
+```
+
+The source checks cover the templates and content contracts. The build checks
+cover all eight routes and local references. In Chromium at widths of 320, 390,
+768 and 1280 pixels, the static pages passed navigation and overflow checks.
+Recheck the portrait link, both papers, the lesson and CV section links after
+layout changes.

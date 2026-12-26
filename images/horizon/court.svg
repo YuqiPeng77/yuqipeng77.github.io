@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240">
+<rect width="360" height="240" fill="#99cfbc"/>
+<g stroke="#fffcdf" stroke-width="3" fill="none" transform="rotate(-25 170 120)">
+<path d="M62 -100V400M82 -100V400M260 -100V400M280 -100V400M-30 190H430M-30 100H430M170 100V-100"/>
+</g>
+<g transform="translate(180 120) rotate(30)" stroke="#1f5662" stroke-width="3" fill="#fff9dd">
+<path d="M-28 28L-64 -63Q-46 -87 -30 -76Q-15 -91 1 -78Q17 -90 31 -76Q49 -83 63 -63L28 28Z"/>
+<path d="M-30 -76L-12 30M31 -76L12 30M1 -78V22M-47 -26Q0 -15 47 -26" fill="none"/>
+<path d="M-29 21H29V45A29 29 0 0 1 -29 45Z"/>
+<path d="M-30 29H30" stroke-width="9"/>
+</g>
+</svg>

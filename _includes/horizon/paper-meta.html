@@ -1,5 +1,9 @@
 {% comment %}Trusted publication author markup highlights Yuqi. URLs are external.{% endcomment %}
-<p>{{ include.paper.venue | escape }}</p>
-<p>{{ include.paper.author }}</p>
+<small>{{ include.paper.venue | escape }}</small>
+<p class="by">{{ include.paper.author }}</p>
+{% if page.view == "research" %}<p>{{ include.paper.summary | escape }}</p>{% endif %}
+<div class="links">
+  {% if page.view == "research" %}<a href="{{ include.paper.url | relative_url }}">Project page →</a>{% endif %}
 <a href="{{ include.paper.paperurl | escape }}">Paper</a>
 {% if include.paper.codeurl %}<a href="{{ include.paper.codeurl | escape }}">Code</a>{% endif %}
+</div>

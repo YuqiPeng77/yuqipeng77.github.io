@@ -1,6 +1,10 @@
 ---
 title: "GLAD: Generalizable Tuning for Vision-Language Models"
 collection: publications
+layout: horizon
+view: project
+question: "Can a vision-language model learn from a few examples and still recognize unfamiliar classes?"
+summary: "GLAD adds gradient regularization to LoRA fine-tuning. We evaluated how well the resulting models transfer to new classes and datasets across 15 benchmarks."
 category: conferences
 permalink: /publication/GLAD
 excerpt: 
@@ -11,6 +15,9 @@ codeurl: 'https://github.com/YuqiPeng77/GLAD'
 slidesurl: 
 videourl: 
 author: '<strong>Yuqi Peng</strong>, Pengfei Wang, Jianzhuang Liu, Shifeng Chen'
+figure:
+  src: /images/GLAD_teaser.png
+  alt: GLAD performance across benchmarks
 header:
   teaser: GLAD_teaser.png
 ---

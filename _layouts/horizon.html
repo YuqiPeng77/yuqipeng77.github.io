@@ -1,7 +1,7 @@
 ---
 ---
 {% comment %}
-  Draft shell. An entry supplies page.view and its rendered Markdown in content.
+  An entry supplies page.view and its rendered Markdown in content.
   Detail views inherit navigation and scene settings from their index.
 {% endcomment %}
 {% assign section = page.view %}
@@ -14,20 +14,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page.title | escape }} · {{ site.author.name | escape }}</title>
+    <link rel="stylesheet" href="{{ '/assets/css/horizon.css' | relative_url }}">
+    {% if page.view == "cv" %}
+      <script type="module" src="{{ '/assets/js/horizon/cv.js' | relative_url }}"></script>
+    {% endif %}
   </head>
   <body data-view="{{ page.view | escape }}">
     <header>
+      <a class="mark" href="{{ '/' | relative_url }}" aria-label="{{ site.author.name | escape }} home">yp ∿</a>
       <nav aria-label="Main">
         {% for item in site.data.horizon.navigation %}
           <a href="{{ item.url | relative_url }}"{% if item.key == section %} aria-current="{% if item.key == page.view %}page{% else %}location{% endif %}"{% endif %}>{{ item.title }}</a>
         {% endfor %}
       </nav>
     </header>
-    {% if current.scene == "tucson" %}
-      <canvas data-scene="tucson" tabindex="0" aria-label="Tucson coast artwork. Enter releases a bird. Space makes ripples. Arrow keys create wind."></canvas>
-    {% else %}
-      <canvas data-scene="morning" aria-hidden="true"></canvas>
-    {% endif %}
+    <div class="scene" data-scene="{{ current.scene }}" aria-hidden="true"></div>
     <main>
       {% case page.view %}
         {% when "home" %}{% include horizon/home.html author=site.author %}

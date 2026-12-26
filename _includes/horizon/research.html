@@ -1,12 +1,15 @@
 {% comment %}Only selected permalinks appear here. Each resolves to one publication.{% endcomment %}
-<h1>Selected work</h1>
+<small>Research</small>
+<h1>Selected <i>work</i></h1>
 {% for permalink in include.selected %}
   {% assign paper = site.publications | where: "permalink", permalink | first %}
   {% if paper %}
-    <article>
+    <article class="pub">
+      <div class="year">{{ paper.venue | split: " " | last }}</div>
+      <div>
       <h2><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h2>
       {% include horizon/paper-meta.html paper=paper %}
-      <p>{{ paper.summary | escape }}</p>
+      </div>
     </article>
   {% endif %}
 {% endfor %}

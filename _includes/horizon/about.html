@@ -1,17 +1,21 @@
 {% comment %}Biography in content. News and captioned photos are optional ordered lists.{% endcomment %}
-<h1>{{ page.title | escape }}</h1>
-{{ content }}
+<small>About</small>
+<h1>Hi, I’m <i>Yuqi.</i></h1>
+<div class="story">
+  <div>{{ content }}</div>
 {% if page.news.size > 0 %}
-  <section aria-label="News">
+  <section class="news" aria-label="News">
     <h2>News</h2>
     {% for item in page.news %}
-      <p><time>{{ item.when | escape }}</time> {{ item.text | escape }}</p>
+      <p><small>{{ item.when | escape }}</small><br>{% if item.url %}<a href="{{ item.url | relative_url }}">{{ item.paper | escape }}</a> {% endif %}{{ item.text | escape }}</p>
     {% endfor %}
   </section>
 {% endif %}
+</div>
+<h2>Outside the lab</h2>
+{{ page.personal | markdownify }}
 {% if page.photos.size > 0 %}
-  <section aria-label="Outside the lab">
-    <h2>Outside the lab</h2>
+  <section class="album" aria-label="Outside the lab">
     {% for photo in page.photos %}
       <figure>
         <img loading="lazy" src="{{ photo.src | relative_url }}" alt="{{ photo.alt | escape }}">

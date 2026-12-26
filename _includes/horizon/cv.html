@@ -1,4 +1,9 @@
-{% comment %}Section links derive from rendered headings. The CV owns its PDF link.{% endcomment %}
-<h1>Curriculum vitae</h1>
-<nav aria-label="CV sections" data-cv-index hidden></nav>
-<article data-cv-body>{{ content }}</article>
+<small>{{ site.author.name | escape }}</small>
+<h1>Curriculum <i>vitae</i></h1>
+<div class="cv-grid">
+  <aside>
+    <nav aria-label="CV sections" data-cv-index hidden></nav>
+    <a href="{{ page.pdf | relative_url }}">PDF CV (earlier version) ↗</a>
+  </aside>
+  <article data-cv-body>{{ content }}</article>
+</div>

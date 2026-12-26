@@ -1,13 +1,15 @@
 {% comment %}External notes keep their destinations. Local lessons use their Jekyll URL.{% endcomment %}
-<h1>Notes &amp; lessons</h1>
+<small>Writing</small>
+<h1>Notes &amp; <i>lessons</i></h1>
 {% assign entries = include.notes | sort: "date" | reverse %}
 {% for note in entries %}
-  <article>
+  <article class="entry">
     {% if note.redirect_to %}
       {% assign destination = note.redirect_to %}
     {% else %}
       {% assign destination = note.url | relative_url %}
     {% endif %}
+    <small>{{ note.date | date: "%B %Y" }}</small>
     <h2><a href="{{ destination | escape }}">{{ note.title | escape }}</a></h2>
     <p>{{ note.summary | escape }}</p>
   </article>

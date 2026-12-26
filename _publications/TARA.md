@@ -1,6 +1,10 @@
 ---
 title: "TARA: Token-Aware LoRA for Composable Personalization in Diffusion Models"
 collection: publications
+layout: horizon
+view: project
+question: "How can two personalized subjects share an image without mixing up their features?"
+summary: "TARA restricts each LoRA update to its associated rare token. An alignment loss helps the token focus on the right region. At inference time, independently trained modules can be combined without another training run."
 category: conferences
 permalink: /publication/TARA
 excerpt: 
