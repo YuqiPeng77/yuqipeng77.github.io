@@ -1,0 +1,15 @@
+{% comment %}Inputs: site.author, page.chinese_name and a short introduction in content.{% endcomment %}
+<section aria-labelledby="identity">
+  <a href="{{ '/about/' | relative_url }}">
+    <img src="{{ include.author.avatar | prepend: '/images/' | relative_url }}" alt="About {{ include.author.name | escape }}">
+  </a>
+  <h1 id="identity">{{ include.author.name | escape }} <span lang="zh">{{ page.chinese_name | escape }}</span></h1>
+  <p>{{ include.author.location | escape }}</p>
+  {{ content }}
+  <ul aria-label="Contact and profiles">
+    {% if include.author.googlescholar %}<li><a href="{{ include.author.googlescholar | escape }}">Google Scholar</a></li>{% endif %}
+    {% if include.author.linkedin %}<li><a href="https://www.linkedin.com/in/{{ include.author.linkedin | escape }}">LinkedIn</a></li>{% endif %}
+    {% if include.author.github %}<li><a href="https://github.com/{{ include.author.github | escape }}">GitHub</a></li>{% endif %}
+    {% if include.author.email %}<li><a href="mailto:{{ include.author.email | escape }}">Email</a></li>{% endif %}
+  </ul>
+</section>

@@ -1,0 +1,6 @@
+# Existing public URLs are stable even when the visible label changes.
+- { key: home,     title: Home,     url: /,              scene: tucson }
+- { key: about,    title: About,    url: /about/,        scene: morning }
+- { key: research, title: Research, url: /publications/, scene: morning }
+- { key: notes,    title: Notes,    url: /notes/,        scene: morning }
+- { key: cv,       title: CV,       url: /cv/,           scene: morning }

@@ -1,0 +1,10 @@
+{% comment %}A publication owns its project page. Its Markdown body is the abstract.{% endcomment %}
+<a href="{{ '/publications/' | relative_url }}">Selected work</a>
+<h1>{{ include.paper.title | escape }}</h1>
+{% include horizon/paper-meta.html paper=include.paper %}
+{% if include.paper.question %}<h2>{{ include.paper.question | escape }}</h2>{% endif %}
+<p>{{ include.paper.summary | escape }}</p>
+{% if include.paper.figure %}
+  <img src="{{ include.paper.figure.src | relative_url }}" alt="{{ include.paper.figure.alt | escape }}">
+{% endif %}
+<details><summary>Abstract</summary>{{ content }}</details>
