@@ -22,6 +22,7 @@ personal: >-
   I played on Northeastern’s badminton team, and I like spending time with a guitar.
   My idea of a good evening is finding a rooftop or a spot by the water with a friend.
   Sometimes we talk about our dreams. Sometimes we just watch the light change.
+# Photo placeholders. Replace each src, alt and caption together. Use photos: [] to hide the gallery.
 photos:
   - src: /images/horizon/court.svg
     alt: A shuttlecock on a badminton court

@@ -1,14 +1,14 @@
-# Horizon static interface
+# Horizon
 
-The eight pages use one Jekyll layout and static morning artwork. The original
+The eight pages share a Jekyll layout. Home follows Tucson time. Other pages use fixed morning artwork. The original
 portrait and social links come from site.author. The About illustrations stand
-in for personal photos. The CV section index is the only JavaScript feature.
+in for personal photos. To add photos, update src, alt and caption in _pages/about.md. Leave photos or news as [] to hide either list. The PDF linked from _pages/cv.md is the earlier version.
 
 ## Where to edit
 
 [The layout](../_layouts/horizon.html) selects a [partial](../_includes/horizon/)
 by page.view. [Navigation](../_data/horizon/navigation.yml) defines the five
-main routes and the future scene modes. Detail pages inherit their section.
+main routes and the scene modes. Detail pages inherit their section.
 
 | View | URL | Source |
 | --- | --- | --- |
@@ -24,11 +24,14 @@ main routes and the future scene modes. Detail pages inherit their section.
 `images/horizon/`. [The CV module](../assets/js/horizon/cv.js) builds links
 from headings. The full CV remains readable with JavaScript disabled.
 
-## Next step after review
+## Homepage artwork
 
-[The interface declarations](interfaces.d.ts) reserve mountScene for a future
-canvas renderer. The current scene is a decorative div. Keep the static fallback
-and use the following lifecycle when adding the canvas.
+[Startup](../assets/js/horizon/index.js) mounts the [renderer](../assets/js/horizon/scene.js)
+on Home only. [Solar position](../assets/js/horizon/solar.js) uses the NOAA
+fractional-year approximation for Tucson (UTC−7 all year). The sun follows
+a stylized arc in the available sky. It sets at an estimated altitude of −0.833°.
+The scene refreshes every 30 seconds and on return to the page. No location
+permission, external services or build dependencies are needed.
 
 ```js
 const stop = mountScene(canvas, { mode: 'tucson' })
@@ -44,7 +47,7 @@ const removeLinks = mountCvIndex(cvBody, cvIndex)
   no sun. Do not request visitor location or display a code panel or controls.
 - A sky tap releases a bird. A water tap starts ripples. A horizontal drag stirs
   wind and suppresses the tap. Preserve vertical scrolling, text and links.
-  Enter, Space and the left and right arrows provide keyboard equivalents.
+  Enter, Space and the left and right arrows provide keyboard equivalents. Focus the canvas and press P to pause or resume the reflection.
 - Keep animation work bounded. Stop ambient motion for reduced motion and
   hidden documents. A morning scene redraws only for size changes, with no
   clock, gesture handlers or animation loop.
@@ -57,12 +60,14 @@ Run from the repository root with PyYAML and the Jekyll dependencies installed.
 
 ```sh
 python _horizon/check.py
+node _horizon/test_sun.mjs  # Node 22.12+
 bundle exec jekyll build --baseurl /preview
 python _horizon/test_site.py _site /preview
+python _horizon/test_browser.py _site  # Python Playwright with Chromium
 ```
 
-The source checks cover the templates and content contracts. The build checks
-cover all eight routes and local references. In Chromium at widths of 320, 390,
-768 and 1280 pixels, the static pages passed navigation and overflow checks.
-Recheck the portrait link, both papers, the lesson and CV section links after
-layout changes.
+The browser suite checks four Tucson times in a Tokyo browser timezone,
+320, 390, 768 and 1280 pixel widths, touch and keyboard input, reduced motion,
+navigation, the CV index and the fallback without JavaScript. Pass an existing
+directory as a second argument to save screenshots. The site build excludes
+the original template examples and sample PDFs. They remain in Git.

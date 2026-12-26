@@ -157,7 +157,7 @@ aside { position: sticky; top: 32px; font-size: 14px; max-height: calc(100vh - 6
   .intro { width: 100%; }
   .intro p { font-size: 17px; margin: 12px 0; }
   .identity img { width: clamp(76px, 23vw, 105px); }
-  .identity h1 { font-size: clamp(39px, 12vw, 66px); margin-bottom: 4px; }
+  .identity h1 { max-width: 100%; font-size: clamp(36px, 11vw, 66px); margin-bottom: 4px; }
   .names span { font-size: 16px; }
   .names small { font-size: 11px; }
   .links { font-size: 14px; margin-top: 16px; }
@@ -169,4 +169,43 @@ aside { position: sticky; top: 32px; font-size: 14px; max-height: calc(100vh - 6
   aside { position: static; max-height: none; }
   [data-cv-index]:not([hidden]) { display: flex; flex-wrap: wrap; gap: 10px 16px; }
   [data-cv-index] a { font-size: 14px; margin: 0; }
+}
+
+.skip { position: absolute; left: 1rem; top: -6rem; padding: 10px; background: white; color: #152f43; z-index: 2; }
+.skip:focus { top: 1rem; }
+main:focus { outline: none; }
+canvas.scene { width: 100%; touch-action: pan-y pinch-zoom; }
+canvas[tabindex] { cursor: crosshair; }
+canvas:focus-visible { outline-offset: -5px; }
+[data-view="home"] main { pointer-events: none; }
+.intro { pointer-events: auto; }
+[data-view="home"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #f8fcfced, #f5fbffc7 32%, transparent 62%),
+              linear-gradient(#ffffff88, transparent 25%);
+}
+body.dim {
+  --ink: #f5f7ff;
+  --accent: #ffd4ae;
+  --line: #c0d6ff47;
+  --paper: #10192e;
+}
+.dim :focus-visible { outline-color: #ffda94; }
+body.dim::after {
+  background: linear-gradient(90deg, #0c1734fa, #121b3ae0 38%, transparent 65%),
+              linear-gradient(#0b163fbb, transparent 32%, #0b153466);
+}
+@media (max-width: 740px) {
+  [data-view="home"]::after { background: linear-gradient(#e2f4fcde, #f6fbffed 44%, transparent 58%); }
+  body.dim::after { background: linear-gradient(#10192efa, #10192eea 49%, transparent 60%); }
+}
+@media print {
+  .scene, header, .skip, [data-cv-index] { display: none !important; }
+  .cv-grid { display: block; }
+  main { width: 100%; padding: 0; }
+  h1, h2, h3 { break-after: avoid; }
 }

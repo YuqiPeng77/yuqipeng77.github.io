@@ -35,9 +35,10 @@ for route in routes:
     path = resolve(root / route)
     page = Page(path)
     assert page.values("body", "data-view"), route or "home"
-    assert page.values("div", "data-scene") == ["morning" if route else "tucson"], route
+    assert page.values("div" if route else "canvas", "data-scene") == ["morning" if route else "tucson"], route
     assert sum(tag == "h1" for tag, _ in page.tags) == 1, route
     assert not page.values("canvas", "tabindex"), "Static artwork must not take focus"
+    assert any(a.get("name") == "description" and a.get("content") for tag,a in page.tags if tag == "meta")
     links = page.values("a", "href")
     assert all(base + "/" + (r + "/" if r else "") in links for r in routes[:5])
     if route == "publications":
