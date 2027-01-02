@@ -1,0 +1,92 @@
+/* Keep the still fallback out of the first paint while the scene loads. */
+@media (scripting: enabled) {
+  canvas[data-scene]:not([data-painted]) {
+    animation: scene-fallback 0s 2s backwards;
+  }
+  @keyframes scene-fallback { from { visibility: hidden; } to { visibility: visible; } }
+}
+[data-view="home"] canvas[data-painted] { background: none; }
+canvas[tabindex] { cursor: crosshair; }
+canvas:focus-visible { outline-offset: -5px; }
+[data-view="home"] main { pointer-events: none; }
+.intro { pointer-events: auto; }
+[data-view="home"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #f8fcfced, #f5fbffc7 32%, transparent 62%),
+              linear-gradient(#ffffff88, transparent 25%);
+}
+body.dim {
+  --ink: #f5f7ff;
+  --accent: #ffd4ae;
+  --line: #c0d6ff47;
+  --paper: #10192e;
+}
+.dim :focus-visible { outline-color: #ffda94; }
+body.dim::after {
+  background: linear-gradient(90deg, #0c1734fa, #121b3ae0 38%, transparent 65%),
+              linear-gradient(#0b163fbb, transparent 32%, #0b153466);
+}
+@media (max-width: 740px) {
+  [data-view="home"]::after { background: linear-gradient(#e2f4fcde, #f6fbffed 44%, transparent 58%); }
+  body.dim::after { background: linear-gradient(#10192efa, #10192eea 49%, transparent 60%); }
+}
+@media print {
+  .scene, header, .skip, [data-cv-index] { display: none !important; }
+  .cv-grid { display: block; }
+  main { width: 100%; padding: 0; }
+  h1, h2, h3 { break-after: avoid; }
+}
+
+header .mark {
+  position: relative;
+  padding-right: 1.22em;
+  font: italic clamp(21px, 6.4vw, 28px)/1.5 var(--serif);
+  letter-spacing: -.008em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.mark::after {
+  content: "";
+  display: inline-block;
+  width: .185em;
+  height: .185em;
+  margin-left: .06em;
+  border-radius: 50%;
+  background: #ce763c;
+}
+.mark .bird {
+  position: absolute;
+  top: .05em;
+  right: .08em;
+  width: .72em;
+  height: .44em;
+  pointer-events: none;
+  transform: rotate(-14deg);
+}
+.bird::before, .bird::after {
+  content: "";
+  position: absolute;
+  width: 55%;
+  height: 62%;
+  top: 35%;
+  border-top: 1.6px solid currentColor;
+  border-radius: 50%;
+}
+.bird::before { left: 0; transform-origin: right center; transform: rotate(30deg); }
+.bird::after { right: 0; transform-origin: left center; transform: rotate(-30deg); }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mark .bird { transition: opacity .3s, transform .4s ease-out; }
+  .mark:hover .bird {
+    transform: translate(2.1em, -1.1em) rotate(-8deg) scale(.55);
+    opacity: 0;
+    transition: transform .9s ease-in-out, opacity .42s .45s ease-in;
+  }
+  .mark:hover .bird::before,
+  .mark:hover .bird::after { animation: wing .32s ease-in-out 3; }
+  @keyframes wing { 50% { transform: rotate(0deg); } }
+}

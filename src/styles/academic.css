@@ -1,0 +1,60 @@
+/* Biography, news and everyday life */
+[data-view="about"] main > h1 { margin-bottom: clamp(48px, 5vw, 64px); }
+.story { display: grid; grid-template-columns: 1.95fr 1fr; gap: 8%; }
+.story p, .life p { font-size: calc(18px + var(--text-step)); max-width: 68ch; }
+.story > div > p:first-child { margin-top: 0; }
+.story ul { padding-left: 1.2em; }
+.story li + li { margin-top: 6px; }
+.news h2 { margin: 0; }
+.news p { font-size: calc(16px + var(--text-step)); padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.life h2 { font-size: clamp(36px, 4vw, 54px); margin-top: 56px; border: 0; padding: 0; }
+.album { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; }
+.album img { width: min(100%, 360px); height: auto; border-radius: 5px; }
+figure { margin: 0; }
+figure img { width: 100%; aspect-ratio: 1.5; object-fit: cover; border-radius: 5px; }
+figcaption { font: italic calc(20px + var(--text-step)) var(--serif); }
+
+/* Publications and lessons */
+.pub, .entry { border-top: 1px solid var(--line); padding: 32px 0; }
+.pub h2, .entry h2 { margin: 0 0 16px; border: 0; padding: 0; line-height: 1.2; font-size: calc(30px + var(--heading-step)); }
+.pub h2 a, .entry a { color: var(--ink); text-decoration: none; }
+.pub h2 a:hover, .entry a:hover { text-decoration: underline; }
+.pub p { margin: 10px 0; }
+.by { color: #466171; font-size: calc(15px + var(--text-step)); }
+.by strong { color: var(--accent); }
+[data-view="project"] main, [data-view="lesson"] main { font-size: calc(19px + var(--text-step)); }
+:is([data-view="project"], [data-view="lesson"]) h1 {
+  max-width: 850px;
+  font-size: calc(clamp(40px, 4.5vw, 62px) + var(--heading-step));
+  margin-bottom: 47px;
+  text-shadow: 0 1px 15px #ffffffaa;
+}
+:is([data-view="project"], [data-view="lesson"]) p { max-width: 840px; }
+details { margin: 24px 0; }
+summary { color: var(--accent); cursor: pointer; }
+pre { background: #f1f9ff; padding: 24px; font-size: calc(16px + var(--text-step)); overflow: auto; }
+
+/* CV section links remain usable without animation. */
+.cv-grid { display: grid; grid-template-columns: 23% 1fr; gap: 6%; align-items: start; }
+aside { position: sticky; top: 32px; font-size: calc(14px + var(--text-step)); max-height: calc(100vh - 64px); overflow: auto; }
+[data-cv-index] { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 20px; }
+[data-cv-index] a { display: block; color: var(--body); margin-bottom: 10px; text-decoration: none; font-size: calc(16px + var(--text-step)); }
+[data-cv-index] a:hover { text-decoration: underline; }
+[data-cv-body] h2 { color: var(--accent); scroll-margin-top: 24px; }
+[data-cv-body] h2:first-child { margin-top: 0; }
+.cv-entry-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 28px 0 18px;
+}
+.cv-entry-heading h3 { flex: 1 1 9em; margin: 0; }
+.cv-entry-heading em { margin-left: auto; white-space: nowrap; }
+[data-cv-body] li { margin-bottom: 10px; }
+[data-cv-body] ul { padding-left: 19px; }
+[data-cv-body] li::marker { color: #aa4e28; }
+#education + ul, #education + ul ul { list-style: none; padding: 0; }
+#education + ul > li { margin-bottom: 24px; }
+#education + ul strong { font: calc(24px + var(--heading-step)) var(--serif); color: var(--ink); }
+#education + ul ul li { margin: 3px 0; }

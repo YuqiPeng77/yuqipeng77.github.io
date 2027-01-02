@@ -1,0 +1,14 @@
+---
+const { authors } = Astro.props as { authors: string[] }
+---
+
+<p class="by">
+  {
+    authors.map((name, i) => (
+      <>
+        {i ? ', ' : ''}
+        {name === 'Yuqi Peng' ? <strong>{name}</strong> : name}
+      </>
+    ))
+  }
+</p>

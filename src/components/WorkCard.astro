@@ -1,0 +1,30 @@
+---
+import { dateLabel, type publications, type projects } from '../data'
+import Authors from './Authors.astro'
+interface Props {
+  item: (typeof publications)[number] | (typeof projects)[number]
+}
+const { item } = Astro.props
+---
+
+<article class="pub">
+  <div>
+    <h2><a href={item.url}>{item.title}</a></h2>
+    <small>{'venue' in item ? item.venue : dateLabel(item.date)}</small>
+    <Authors authors={item.authors} />
+    <p>{item.summary}</p>
+    <div class="links">
+      <a href={item.url}>Project page →</a>
+      {
+        'paper' in item && (
+          <>
+            <>
+              <a href={item.paper}>Paper</a>
+              <a href={item.code}>Code</a>
+            </>
+          </>
+        )
+      }
+    </div>
+  </div>
+</article>

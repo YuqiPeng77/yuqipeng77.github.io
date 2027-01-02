@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Awards from '../components/Awards.astro'
+import { education, experience, projects, publications, dateLabel } from '../data'
+const { research, work, skills } = experience
+---
+
+<Layout
+  view="cv"
+  title="CV"
+  description="Yuqi Peng’s education, research experience, projects and publications."
+>
+  <small>Yuqi Peng</small>
+  <h1>Curriculum <i>vitae</i></h1>
+  <div class="cv-grid">
+    <aside>
+      <nav aria-label="CV sections" data-cv-index hidden></nav>
+      <a href="/files/Yuqi_Peng_CV.pdf">PDF CV ↗</a>
+    </aside>
+    <article data-cv-body>
+      <h2 id="education">Education</h2>
+      <ul>
+        {
+          education.map((s) => (
+            <li>
+              <strong>{s.name}</strong>, {s.dates}
+              <ul>
+                <li>{s.degree}</li>
+                {s.advisor && (
+                  <li>
+                    Advisor: <a href={s.url}>{s.advisor}</a>
+                  </li>
+                )}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+      <h2 id="research-interests">Research Interests</h2>
+      <p>{experience.interests}</p>
+      <h2 id="research-experience">Research Experience</h2>
+      <div class="cv-entry-heading">
+        <h3 id={research.id}>{research.title}</h3>
+        <em>{research.date}</em>
+      </div>
+      {
+        research.topics.map((t) => (
+          <>
+            <p>
+              <strong>
+                <em>{t.title}</em>
+              </strong>
+            </p>
+            <ul>
+              {t.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </>
+        ))
+      }
+      <h2 id="projects">Projects</h2>
+      {
+        projects.map((p) => (
+          <>
+            <div class="cv-entry-heading">
+              <h3 id={p.id}>{p.title}</h3>
+              <em>{dateLabel(p.date, true)}</em>
+            </div>
+            <ul>
+              {p.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <div class="links">
+              <a href={p.url}>Project page →</a>
+            </div>
+          </>
+        ))
+      }
+      <h2 id="work-experience">Work Experience</h2>
+      <div class="cv-entry-heading">
+        <h3 id={work.id}>{work.title}</h3><em>{work.date}</em>
+      </div>
+      <ul>{work.points.map((point) => <li>{point}</li>)}</ul>
+      <h2 id="publications">Publications</h2>
+      <ul>
+        {
+          publications.map((p) => (
+            <li>
+              <a href={p.url}>{p.title}</a> · {p.venue}
+            </li>
+          ))
+        }
+      </ul>
+      <Awards page="cv" />
+      <h2 id="technical-skills">Technical Skills</h2>
+      <ul>
+        {
+          Object.entries(skills).map(([key, value]) => (
+            <li>
+              <strong>{key}:</strong> {value}
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+  </div>
+</Layout>

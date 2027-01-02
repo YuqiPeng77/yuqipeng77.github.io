@@ -1,0 +1,5 @@
+I studied mathematics and economics at the University of Colorado Denver. The math behind machine learning got me interested in AI. The first time I tried a generative model, I was shocked by what it could do with just a few words. I wanted to learn how these models could write stories and create lifelike images.
+
+At Northeastern University, I earned a master’s in computer science. My coursework in machine learning, computer vision, and neural networks led me to research vision-language models and diffusion models. I worked with [Shifeng Chen](https://people.ucas.ac.cn/~sfchen?language=en) and [Jianzhuang Liu](https://mmlab.siat.ac.cn/jzliu_en) at MMLab, part of the Shenzhen Institutes of Advanced Technology.
+
+One thing I love about research is getting to look inside a model and figure out how it works. My math background helps me make sense of what I find and think of ways to improve the model. I’m now a PhD student at the University of Arizona with Professor [Huanrui Yang](https://sites.google.com/view/huanrui-yang). I study how world models use what they learn about a scene to predict what happens next.

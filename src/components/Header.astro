@@ -1,0 +1,26 @@
+---
+const { view } = Astro.props
+const sections = [
+  ['home', '/', 'Home'],
+  ['about', '/about/', 'About'],
+  ['research', '/publications/', 'Research'],
+  ['projects', '/projects/', 'Projects'],
+  ['cv', '/cv/', 'CV'],
+]
+const parent = view === 'project' ? 'research' : view === 'lesson' ? 'projects' : null
+---
+
+<header>
+  <a class="mark" href="/" aria-label="Curious Is All You Need – Yuqi Peng home"
+    >Curious Is All You Need<span class="bird" aria-hidden="true"></span></a
+  >
+  <nav aria-label="Main">
+    {
+      sections.map(([id, url, label]) => (
+        <a href={url} aria-current={id === view ? 'page' : id === parent ? 'location' : undefined}>
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+</header>

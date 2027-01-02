@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Awards from '../components/Awards.astro'
+import { Content } from '../data/biography.md'
+import { news, dateLabel } from '../data'
+---
+
+<Layout
+  view="about"
+  title="About Me"
+  description="A little about my time in Denver, at Northeastern, in Shenzhen and in Tucson."
+>
+  <small>About Me</small>
+  <h1>Hi, I’m <i>Yuqi.</i></h1>
+  <div class="story">
+    <div>
+      <Content />
+      <Awards page="about" />
+    </div>
+    <section class="news" aria-label="News">
+      <h2>News</h2>
+      {news.map(n => (
+        <p>
+          {'item' in n ? <small>{dateLabel(n.date)}</small> : <time datetime={n.date}>{dateLabel(n.date)}</time>}
+          <br />
+          {'item' in n ? <>Our paper <a href={n.item.url}>{n.item.id}</a> {n.item.announcement}</> : n.text}
+        </p>
+      ))}
+    </section>
+  </div>
+</Layout>

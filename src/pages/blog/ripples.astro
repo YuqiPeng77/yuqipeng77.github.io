@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro'
+---
+<Layout view="lesson" title="How to draw a reflection with a sine wave" description="A short experiment with amplitude, phase and a sunrise.">
+<a href="/projects/">Projects</a>
+<article>
+  <h1>How to draw a reflection with a sine wave</h1>
+  <time datetime="2026-12-26T00:00:00+00:00">December 26, 2026</time>
+  <p>Start with a column of short horizontal strokes under the sun. Leave their heights alone. Move each stroke sideways by a slightly different amount.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre is:raw class="highlight"><code><span class="kd">function</span> <span class="nx">ripple</span><span class="p">(</span><span class="nx">y</span><span class="p">,</span> <span class="nx">t</span><span class="p">,</span> <span class="nx">A</span><span class="p">)</span> <span class="p">{</span>
+  <span class="k">return</span> <span class="nx">A</span> <span class="o">*</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">sin</span><span class="p">(</span><span class="mf">0.17</span> <span class="o">*</span> <span class="nx">y</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="nx">t</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h2 id="what-does-amplitude-do">What does amplitude do?</h2>
+
+<p>Imagine setting A to zero. The main ripple disappears. Set it to 30 instead, and each stroke can move up to 30 pixels either way because sine stays between −1 and 1. The <a href="/">homepage</a> uses 16 pixels and adds a second wave for texture.</p>
+
+<h2 id="why-the-pattern-moves">Why the pattern moves</h2>
+
+<p>Here y is the distance below the horizon in pixels, and t is time in seconds. At any fixed instant the phase changes by 2π every 2π / 0.17 ≈ 37 pixels. Two strokes that far apart share the same main offset.</p>
+
+<p>To keep the phase 0.17y − 2t constant as time advances, y must increase by 2 / 0.17 ≈ 11.8 pixels per second. That’s why the ripples travel toward you.</p>
+
+</article>
+</Layout>

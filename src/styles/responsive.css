@@ -1,0 +1,52 @@
+@media (max-width: 960px) {
+  .identity, .names, .links { gap: 12px; }
+  .names span { font-size: 19px; }
+  .names small { padding-left: 10px; font-size: 12px; }
+  .intro { width: max(55%, 460px); }
+}
+@media (max-width: 740px) {
+  header { min-height: 62px; gap: 10px; }
+  header nav { font-size: clamp(12px, 3.5vw, 15px); gap: 3vw; }
+  main { padding: 34px 0 60px; }
+  h1 { font-size: calc(40px + var(--heading-step)); margin-bottom: 70px; max-width: 92%; }
+  h2 { font-size: calc(28px + var(--heading-step)); }
+  .scene {
+    height: 245px;
+    background:
+      linear-gradient(90deg, #f8fcfced, transparent),
+      linear-gradient(#ffffff44, transparent 40%, var(--paper)),
+      url(/images/horizon/banner-mobile.webp) center / 100% 100%;
+  }
+  [data-view="home"] .scene {
+    background:
+      linear-gradient(#e2f4fcde, #f6fbffdc 44%, transparent 57%),
+      url(/images/horizon/portrait.webp) center / 100% 100%;
+  }
+  [data-view="home"] main { display: block; padding: 28px 0 345px; min-height: 0; }
+  .intro { width: 100%; }
+  .intro p { font-size: clamp(15.5px, 3.8vw, 17px); margin: 12px 0; }
+  .intro .links { gap: 6px; }
+  .identity img { width: clamp(76px, 23vw, 105px); }
+  .identity h1 { max-width: 100%; font-size: clamp(36px, 11vw, 66px); margin-bottom: 4px; }
+  .names span { font-size: 16px; }
+  .names small { font-size: 11px; }
+  .links { font-size: calc(14px + var(--text-step)); margin-top: 16px; }
+  .story, .cv-grid { display: block; }
+  .news h2, figure, [data-cv-body] { margin-top: 28px; }
+  .pub h2 { font-size: calc(25px + var(--heading-step)); }
+  aside { position: static; max-height: none; }
+  [data-cv-index]:not([hidden]) { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+  [data-cv-index] a { font-size: calc(14px + var(--text-step)); margin: 0; }
+}
+
+@media (max-width: 399px) {
+  .intro p span { display: inline; }
+}
+@media (max-width: 640px) {
+  header nav { width: 100%; justify-content: space-between; }
+}
+
+.skip { position: absolute; left: 1rem; top: -6rem; padding: 10px; background: white; color: #152f43; z-index: 2; }
+.skip:focus { top: 1rem; }
+main:focus { outline: none; }
+canvas.scene { width: 100%; touch-action: pan-y pinch-zoom; }

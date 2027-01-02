@@ -1,0 +1,3 @@
+*.pdf binary
+dist/** linguist-generated=true
+dist/**/*.html whitespace=-blank-at-eol

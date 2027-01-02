@@ -1,0 +1,7 @@
+---
+import { awards } from '../data'
+const { page } = Astro.props
+---
+
+<h2 id="honors--awards">Honors &amp; Awards</h2>
+<ul>{awards.filter((a) => a.pages.includes(page)).map((a) => <li>{a.title}</li>)}</ul>

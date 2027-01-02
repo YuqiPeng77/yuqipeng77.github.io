@@ -1,0 +1,17 @@
+title: Inside a Prediction
+date: 2026-12
+url: https://huggingface.co/spaces/jwwood3/Inside_a_Prediction
+authors:
+- Yuqi Peng
+- Jing Shao
+- Jackson Wood
+summary: At what point does a language model settle on its answer? Try a prompt like “The capital of France is”
+  and follow the model’s top guesses through each layer. The demo uses a technique called the logit lens to turn
+  each layer’s internal representation into scores for possible next tokens. Change a word in the prompt and see
+  where the predictions start to differ.
+points:
+- Co-developed an interactive demo that lets users enter a prompt and trace a language model’s next-token predictions
+  across layers.
+- Used the logit lens to convert each layer’s hidden state into scores for possible next tokens.
+- Explained how to compare intermediate predictions with the final output and identify when the model’s top choice
+  changes.
